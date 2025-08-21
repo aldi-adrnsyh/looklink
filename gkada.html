@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>produk kosong</title>
+<style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+	.gambar {
+		width: 90px;
+		right: 80px;
+	}
+	 .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #fff; z-index: 1000;
+    }
+    .logo { height: 32px; }
+    
+    }
+    .nav-links {
+      display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid #ccc;
+    }
+    .button {
+       background-color: whitesmoke;
+      padding: 12px 30px;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+    div a {
+       text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      padding-bottom: 4px;
+    }
+    div a:hover,
+    div a.active {
+    color: #000;
+     border-bottom: 3px solid #000;
+    }
+    .gambar-tengah {
+      padding: 15vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .teks {
+      justify-content: space-between;
+    }
+    
+	
+</style>
+</head>
+<body>
+	<div class="navbar">
+    <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+    </div>
+
+ <div class="button">
+  <a href="#" id="backLink">Kembali</a>
+</div>
+
+<div class="gambar-tengah">
+	<img src="gambar/box.jpeg" alt="gambar" class=gambar>
+	<p class="teks">Mohon Maaf, Produk tidak tersedia di Platform ini!!</p>
+</div>
+
+<script>
+ const backLink = document.getElementById("backLink");
+  if (document.referrer.includes("cewek.html")) {
+    backLink.href = "cewek.html";
+  } else if (document.referrer.includes("cowok.html")) {
+    backLink.href = "cowok.html";
+  } else {
+    backLink.href = "index.html"; // fallback
+  }
+</script>
+</body>
+</html>

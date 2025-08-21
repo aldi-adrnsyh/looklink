@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cowok</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #fff; z-index: 1000;
+    }
+    .logo { height: 32px; }
+    .nav-icons button, .nav-icons a {
+      margin-left: 12px; font-size: 20px; background: none; border: none; cursor: pointer;
+    }
+    .nav-links {
+      display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid #ccc;
+    }
+    .nav-links a {
+      text-decoration: none; color: black; padding: 12px 0;
+    }
+    .popup-menu {
+      display: none; position: fixed; top: 0; right: 0; width: 50%; height: 100%;
+      background: white; box-shadow: -2px 0 8px rgba(0,0,0,0.1); padding: 16px; z-index: 2000;
+    }
+    .popup-menu.show { display: block; }
+    .popup-menu ul { list-style: none; padding: 0; }
+    .popup-menu li { margin-bottom: 12px; }
+
+     .popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.popup-title {
+  font-size: 20px;
+}
+
+.popup-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.popup-list li {
+  margin-bottom: 16px;
+}
+
+.popup-list a {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.popup-list a:hover {
+  background-color: #ddd;
+}
+    .popup-menu a.active-link,
+   .nav-links a:hover,
+    .nav-links a.active-link {
+    color: #000;
+      border-bottom: 3px solid #000;
+    }
+    .product-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(20vh, 1fr));
+      gap: 16px; padding: 16px 32px;
+    }
+    .product {
+      border: 1px solid #ddd; padding: 8px; background: #fff; position: relative;
+    }
+    .product img {
+      width: 100%; height: auto; display: block; object-fit: contain;
+    }
+    .save-btn {
+      position: absolute; top: 8px; right: 8px; background: none; border: 2px solid black; cursor: pointer; width: 24px; height: 24px;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+      background-color: white;
+    }
+    .save-btn.saved { background-color: black; }
+    .bottom-popup {
+      position: fixed; left: 0; right: 0; bottom: -100%;
+      background: #eee; border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 20px; transition: bottom 0.3s ease; z-index: 1500;
+    }
+    .bottom-popup.show { bottom: 0; }
+    .popup-btn {
+      display: flex; align-items: center; background: white; border-radius: 12px; padding: 12px;
+      margin: 10px 0; text-decoration: none; color: black; font-weight: bold;
+    }
+    .popup-btn img {
+      width: 32px; height: 32px; border-radius: 50%; margin-right: 12px;
+    }
+    .tokopedia-btn {
+      background-color: #40B349; color: white;
+    }
+    .shopee-btn {
+      background-color: #FF5722; color: white;
+    }
+    .tokopedia-btn:hover, .shopee-btn:hover {
+      opacity: 0.9;
+    }
+     #popupContent {
+  text-align: center;
+  position: relative;
+  padding-top: 50px;
+}
+
+.popup-image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.popup-image img {
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+    <div class="nav-icons">
+      <a href="save.html">💾</a>
+      <button id="menuBtn">☰</button>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="halaman.html" class="menu-link"> kembali </a>
+    <a href="index.html" class="menu-link">semua</a>
+    <a href="cowok.html" class="menu-link">Cowok</a>
+    <a href="cewek.html" class="menu-link">Cewek</a>
+  </div>
+
+   <div id="popupMenu" class="popup-menu">
+    <div class="popup-header">
+      <span class="popup-title">Menu</span>
+      <button id="closeMenu">✕</button>
+    </div>
+    <ul class="popup-list">
+      <li><a href="cowok.html?kategori=celana" class="menu-link">Celana</a></li>
+      <li><a href="cowok.html?kategori=jaket" class="menu-link">Jaket</a></li>
+      <li><a href="cowok.html?kategori=sepatu" class="menu-link">Sepatu</a></li>
+      <li><a href="cowok.html?kategori=kaos" class="menu-link">Kaos</a></li>
+      <li><a href="cowok.html?kategori=sweater" class="menu-link">Sweater</a></li>
+      <li><a href="cowok.html?kategori=kemeja" class="menu-link">kemeja</a></li>
+    </ul>
+  </div>
+
+  <div class="product-list" id="productList"></div>
+
+  <div id="bottomPopup" class="bottom-popup">
+    <div id="popupContent"></div>
+    <button onclick="closeBottomPopup()">Tutup</button>
+  </div>
+
+  <script>
+    const produkUtama = [
+      {name: "Misty Double Pocket Long Sleeve Tee",
+       img: "https://moskav.com/cdn/shop/files/LS3_a_672x960.jpg?v=1711076931",
+       link1: "https://moskav.com/products/moskav-signature-misty-double-pocket-long-sleeve-tee?variant=44856668192985",
+       link2: "https://www.tokopedia.com/moskavofficial/moskav-signature-misty-double-pocket-long-sleeve-tee-s-a7992?extParam=src%3Dshop%26whid%3D5929732&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://id.shp.ee/MW9e6JY"},
+
+      {name: "Moskav Victoria Brown Jacket",
+        img: "https://moskav.com/cdn/shop/files/WORKJACKETBROWN_a_672x960.jpg?v=1720770786",
+        link1: "https://moskav.com/products/moskav-victoria-brown-jacket?variant=45656224334041",
+        link2: "https://www.tokopedia.com/moskavofficial/moskav-victoria-brown-jacket-s-63498?t_id=1755048713658&t_st=2&t_pp=product_detail&t_efo=horizontal_goods_card&t_ef=&t_sm=rec_product_detail_outer_pdp_1_module&t_spt=product_detail",
+        link3: "https://id.shp.ee/pnk3VHA"},
+
+      {name: "Moskav Signature Navy Double Pocket Long Sleeve Tee",
+        img:"https://moskav.com/cdn/shop/files/SIGNATURELSNAVY_a_608x896.jpg?v=1738740367",
+        link1: "https://moskav.com/products/moskav-signature-navy-double-pocket-long-sleeve-tee?variant=46365183508697",
+        link2: "https://www.tokopedia.com/moskavofficial/moskav-signature-navy-double-pocket-long-sleeve-tee-1730835582450631873?extParam=ivf%3Dfalse%26keyword%3Dmoskav%26search_id%3D2025081201145334ED066DF378EF2BFWRB%26src%3Dsearch&t_id=1754961340789&t_st=2&t_pp=search_result&t_efo=search_pure_goods_card&t_ef=goods_search&t_sm=&t_spt=search_result",
+        link3: "https://id.shp.ee/8TzKdzi"},
+
+      {name: "Moskav Garner Khaki Chino Regular Work Pants",
+        img: "https://moskav.com/cdn/shop/files/MS.KAV-XG007_a_8651cdb8-92a5-43e6-9594-587df7b4854f_320x448.jpg?v=1723609677",
+        link1: "https://moskav.com/id/collections/denim-pants/products/moskav-garner-khaki-chino-regular-work-pants?variant=45822979211481",
+        link2: "https://www.tokopedia.com/moskavofficial/moskav-garner-khaki-chino-regular-work-pants-khaki-28-f5af2?extParam=src%3Dshop%26whid%3D5929732&aff_unique_id=&channel=others&chain_key=",
+        link3: "https://id.shp.ee/4VcddjY"},
+
+      {name: "Moskav Garner Hickory Chino Regular Work Pants",
+       img: "https://moskav.com/cdn/shop/files/MS.KAV-XG009_a_320x448.jpg?v=1723610179",
+        link1: "https://moskav.com/id/collections/denim-pants/products/moskav-garner-hickory-chino-regular-work-pants?variant=45822976327897",
+        link2: "https://www.tokopedia.com/moskavofficial/moskav-garner-hickory-chino-regular-work-pants-white-navy-28-0ea32?extParam=src%3Dshop%26whid%3D5929732&aff_unique_id=&channel=others&chain_key=",
+        link3: "https://id.shp.ee/m4K1xKT"},
+
+      {name: "Moskav Garner Brown Chino Regular Work Pants",
+       img: "https://moskav.com/cdn/shop/files/MS.KAV-XG008_a_987db3c5-7303-415e-ab44-da71450353f2_672x960.jpg?v=1723610007",
+        link1: "https://moskav.com/products/moskav-garner-brown-chino-regular-work-pants?variant=45822976688345",
+        link2: "https://www.tokopedia.com/moskavofficial/moskav-garner-brown-chino-regular-work-pants-brown-28-84c34?extParam=src%3Dshop%26whid%3D5929732&aff_unique_id=&channel=others&chain_key=",
+        link3: "https://id.shp.ee/183JBb2"},
+
+      {name: "Jedi Black Work Jacket Boxy",
+       img: "https://dobujack.id/wp-content/uploads/2025/07/1-BLACK-WORK-JACKET-1-600x600.png",
+        link1: "https://dobujack.id/shop/jedi-black-work-jacket/",
+        link2: "https://www.tokopedia.com/dobujack/dobujack-work-jacket-boxy-jedi-black-1731867473777362825?extParam=src%3Dshop%26whid%3D6958169&aff_unique_id=&channel=others&chain_key=",
+        link3: "https://id.shp.ee/mGVGUTd"},
+
+      {name: "Miller Maroon Harrington Jacket",
+       img: "https://dobujack.id/wp-content/uploads/2022/12/MILLER-MAROON-HARRINGTON-JACKET-1-600x600.png",
+       link1: "https://dobujack.id/shop/miller-maroon-harrington-jacket/",
+       link2: "Dobujack Harrington Jacket Miller Maroon",
+       link3: "https://id.shp.ee/3EesCzB"},
+
+      {name: "Poba Black Tees",
+       img: "https://dobujack.id/wp-content/uploads/2025/07/NO-NAME-BLACK-TEES-1-600x600.png",
+       link1: "https://dobujack.id/shop/poba-black-tees/",
+       link2: "https://www.tokopedia.com/dobujack/dobujack-tshirt-poba-black-tees-1732042846180116361?extParam=src%3Dshop%26whid%3D6958169&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://id.shp.ee/gsp5aiT"},
+
+      {name: "air force 1 '07 men's basketball shoes",
+        img: "https://www.footlocker.id/media/catalog/product/0/1/01-NIKE-F34KBNIK5-NIKCT2302100-White.jpg?width=300&height=300&quality=80&fit=cover",
+        link1: "https://www.footlocker.id/nike-air-force-1-07-men-s-sneakers-white-31.html",
+        link2: "gkada.html",
+        link3: "gkada.html"},
+
+      {name: "speedcat og unisex lifestyle shoes",
+       img: "https://www.footlocker.id/media/catalog/product/0/1/01-PUMA-FFSSEPMAA-PMA398846-02-Red.jpg?width=300&height=300&quality=80&fit=cover",
+       link1: "https://www.footlocker.id/speedcat-og-unisex-lifestyle-shoes-red-15.html",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Dritto Work Jaket Boxy LISCIO",
+       img: "https://down-id.img.susercontent.com/file/id-11134207-7r98q-lw2ihxaowlbx3e",
+       link1: "gkada.html",
+       link2: "https://www.tokopedia.com/dritto-cloth-915/dritto-work-jaket-boxy-jaket-crop-liscio-unisex-abu-1729619601230432157?extParam=ivf%3Dfalse%26keyword%3Ddrittoronzio%26search_id%3D2025080606491434ED066DF378EF2D5RYC%26src%3Dsearch&t_id=1754462962286&t_st=1&t_pp=search_result&t_efo=search_pure_goods_card&t_ef=goods_search&t_sm=&t_spt=search_result",
+       link3: "https://shopee.co.id/Dritto-Work-Jaket-Boxy-Jaket-Crop-LISCIO-unisex-Hitam-i.191965945.24129020888?publish_id=&sp_atk=329adf23-618e-4f96-91f0-7a2aac1fa5a2&xptdk=329adf23-618e-4f96-91f0-7a2aac1fa5a2"},
+
+      {name: "Hoodie BOXY Fit Basic",
+       img: "https://down-id.img.susercontent.com/file/id-11134207-7r98w-ly3zfmj3yuz238@resize_w450_nl.webp",
+       link1: "gkada.html",
+       link2: "https://www.tokopedia.com/gloomiesunday/hoodie-boxy-fit-basic-330gsm-cotton-fleece-tebal-1729621011604408913?extParam=src%3Dshop%26whid%3D16375206&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://shopee.co.id/product/964943937/27306138616?gads_t_sig=VTJGc2RHVmtYMTlxTFVSVVRrdENkWVp3RFo3Mkw5czd4Z0hzdEF1WVFibW0vd0pIOHpNVEFNbE1lUkt6RU42c0FCMzg5OVJvUG1TR3V3NkpoZlY0c3dHK2YvL1RiWlVaS1BlY016YjFuZkVqREwycnRLWnY5Um9jTFNzY1FQZFphWHUwQjdzaHFEWVBMOGtPZmZHSkJBPT0&gad_source=1&gad_campaignid=22313024314&gbraid=0AAAAADPpU83MlVc0fAK9pYNS5_GIRR2Mf&gclid=CjwKCAjwkbzEBhAVEiwA4V-yqtJU7qiDlwCumsPgPrGUWzD32eZWhKVgCaDKf4BTvrTC5PUabIe0zRoCbYEQAvD_BwE"},
+
+      {name: "Workshirt Boxy Pocket Pro Series Black on Black",
+       img: "https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/1ddfdb9755aa4311a6a3cf96a7ac0fd6~.jpeg",
+       link1: "gkada.html",
+       link2: "https://www.tokopedia.com/futurefaith-875/futurefaith-kemeja-boxy-fit-pendek-pria-workshirt-boxy-pocket-pro-series-black-on-black-1730639227003831426?extParam=src%3Dshop%26whid%3D18285943&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://id.shp.ee/Xo9GmVY"},
+
+      {name: "Vobia Work Shirt Canvas Boxy Helios",
+       img: "https://dfw7ggv03f58r.cloudfront.net/accounts/661bfd04f6a5f0f6f771fa08/products/66d557a2d6cc4ab02534f66d/686bc5966e5599a333037627.jpeg",
+       link1: "https://vobia.id/products/670620/vobia-shirt-__-work-shirt-canvas-boxy-__-helios",
+       link2: "https://www.tokopedia.com/vobiastudio/vobia-shirt-work-shirt-canvas-boxy-helios-1729809534527964561?extParam=src%3Dshop%26whid%3D8360721&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://id.shp.ee/HLx4B6J"},
+
+      {name: "Vobia Jersey Crewneck Knitted Oversized Boxy",
+       img: "https://dfw7ggv03f58r.cloudfront.net/accounts/661bfd04f6a5f0f6f771fa08/products/6751997c37f5ca51dbc29f14/67727994a207d41bc19a0fad.jpeg",
+       link1: "https://vobia.id/products/670594/vobia-jersey-crewneck-knitted-oversized-boxy-__-astro",
+       link2: "https://www.tokopedia.com/vobiastudio/vobia-jersey-knitted-astro-m-043a2?extParam=ivf%3Dfalse%26keyword%3Dvobia%26search_id%3D2025080606514311B9842E0A271F2656AM%26src%3Dsearch&t_id=1754463114564&t_st=1&t_pp=search_result&t_efo=search_pure_goods_card&t_ef=goods_search&t_sm=&t_spt=search_result",
+       link3: "https://id.shp.ee/fG7Zyfz"},
+
+      {name: "SANR Track Top",
+       img: "https://d2kchovjbwl1tk.cloudfront.net/vendor/12023/product/id-11134207-7rbk0-ma9l0h8hqwkg5b_1748413378049_resized1024-jpeg.webp",
+       link1: "https://www.sanrstudio.com/products/719030/sanr-track-top-__-black",
+       link2: "gkada.html",
+       link3: "https://id.shp.ee/KNzBQRP"},
+
+      {name: "SANR Hoodie ZIP Distressed",
+       img: "https://d2kchovjbwl1tk.cloudfront.net/vendor/12023/product/id-11134207-7rbk7-ma8gwbzfpyzk36_1748413377294_resized1024-jpeg.webp",
+       link1: "https://www.sanrstudio.com/products/719025/sanr-%22s%22-hoodie-zip-distressed-__-red",
+       link2: "gkada.html",
+       link3: "https://id.shp.ee/UXw9N31"},
+
+      {name: "PREFACE Oasis Black Zip Hoodie",
+       img: "https://d2kchovjbwl1tk.cloudfront.net/vendor/10019/product/HD1_1730698626648.jpg",
+       link1: "https://www.prefacewearhouse.com/products/595166/preface-oasis-black-zip-hoodie-%28boxy-cut%29",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "PREFACE Prime Sweat Pants Brown",
+       img: "https://d2kchovjbwl1tk.cloudfront.net/vendor/10019/product/PFBR1_1742884785105.JPG",
+       link1: "https://prefacewearhouse.com/products/699339/preface-prime-sweat-pants-brown",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "FutureFaith - Sweatpants Baggy",
+       img: "https://futurefaith.id/wp-content/uploads/2025/01/Sweatpants-1.jpeg",
+       link1: "https://futurefaith.id/product/futurefaith-sweatpants-baggy-unisex-cotton-fleece-330gsm-celana-panjang/",
+       link2:"https://www.tokopedia.com/futurefaith-875/futurefaith-sweatpants-baggy-unisex-cotton-fleece-330gsm-celana-panjang-1730422208927401090?extParam=src%3Dshop%26whid%3D18285943&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://id.shp.ee/uy4oxu2"},
+];
+  </script>
+
+  <script src="produkcowok.js"></script>
+
+<script>
+  let scrollTimeout;
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    if (bottomPopup.classList.contains("show")) {
+      closeBottomPopup();
+    }
+  }, 100); // ilang setelah 200ms berhenti scroll
+});
+
+  const params = new URLSearchParams(window.location.search);
+  const selectedKategori = params.get('kategori');
+
+  // Produk utama selalu ada
+  let produkGabungan = [...produkUtama];
+
+  // Kalau ada kategori, gabungkan dengan produkTambahan dari produk.js
+  if (selectedKategori && window.produkTambahan2) {
+    produkGabungan = produkGabungan.concat(produkTambahan2);
+  }
+
+  // Filter berdasarkan kategori kalau ada
+  const produkTampil = selectedKategori
+    ? produkGabungan.filter(p => p.kategori === selectedKategori)
+    : produkUtama; // TANPA kategori → hanya tampilkan produkUtama saja
+
+  const list = document.getElementById('productList');
+
+  produkTampil.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'product';
+    div.innerHTML = `
+      <button class="save-btn ${isProductSaved(p.name) ? 'saved' : ''}" title="Simpan Produk"></button>
+      <img src="${p.img}" alt="${p.name}">
+      <p>${p.name}</p>
+    `;
+
+     const saveBtn = div.querySelector('.save-btn');
+    saveBtn.onclick = () => toggleSave(saveBtn, p.name, p.img, p.link1, p.link2, p.link3);
+
+  // Tambahkan event klik pada gambar atau produk untuk buka popup
+  div.onclick = (e) => {
+    if (!e.target.classList.contains('save-btn')) {
+      openBottomPopup(p);
+    }
+  };
+    list.appendChild(div);
+  });
+
+
+    function isProductSaved(name) {
+      const saved = JSON.parse(localStorage.getItem('saved') || '[]');
+      return saved.some(p => p.name === name);
+    }
+
+   function toggleSave(btn, name, img, link1, link2, link3) {
+  btn.classList.toggle('saved');
+  let saved = JSON.parse(localStorage.getItem('saved') || '[]');
+
+  if (btn.classList.contains('saved')) {
+    saved.push({ name, img, link1, link2, link3 });
+  } else {
+    saved = saved.filter(p => p.name !== name);
+  }
+
+  localStorage.setItem('saved', JSON.stringify(saved));
+}
+
+
+    const bottomPopup = document.getElementById('bottomPopup');
+    const popupContent = document.getElementById('popupContent');
+   function openBottomPopup(p) {
+  popupContent.innerHTML = `
+    <div class="popup-image">
+      <img src="${p.img}" alt="${p.name}">
+    </div>
+    <p style="margin-top: 60px; font-weight:bold;">${p.name}</p>
+    <a href="${p.link1}" target="_blank" class="popup-btn google-btn">
+      <img src="gambar/google.png" />Lihat di Google
+    </a>
+    <a href="${p.link2}" target="_blank" class="popup-btn tokopedia-btn">
+      <img src="gambar/tokped.png" />Lihat di Tokopedia
+    </a>
+    <a href="${p.link3}" target="_blank" class="popup-btn shopee-btn">
+      <img src="gambar/shopee.jpg" />Lihat di Shopee
+    </a>
+  `;
+  bottomPopup.classList.add('show');
+}
+    function closeBottomPopup() { bottomPopup.classList.remove('show'); }
+
+    const menuBtn = document.getElementById('menuBtn');
+    const popupMenu = document.getElementById('popupMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    menuBtn.onclick = () => popupMenu.classList.add('show');
+    closeMenu.onclick = () => popupMenu.classList.remove('show');
+    window.onclick = (e) => {
+      if (e.target === popupMenu) popupMenu.classList.remove('show');
+      if (e.target === bottomPopup) bottomPopup.classList.remove('show');
+    };
+     // Deteksi halaman saat ini
+let currentPage = window.location.pathname.split('/').pop();
+if (!currentPage) currentPage = 'index.html';
+
+
+// Temukan semua menu link
+document.querySelectorAll('.menu-link').forEach(link => {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active-link');
+  }
+});
+  </script>
+</body>
+</html>

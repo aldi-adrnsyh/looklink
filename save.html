@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saved Products</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid #ccc; position: sticky; top: 0;
+      background: #fff; z-index: 1000;
+    }
+
+    .logo { height: 32px; }
+
+    .nav-icons a {
+      font-size: 20px; text-decoration: none; margin-left: 12px; color: black;
+    }
+
+    .product-list {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(20vh, 1fr));
+      gap: 16px; padding: 16px 32px;
+    }
+
+    .product {
+      border: 1px solid #ddd; padding: 8px; background: #fff; position: relative;
+    }
+
+    .product img {
+      width: 100%; height: auto; display: block; object-fit: contain; cursor: pointer;
+    }
+
+    .save-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: none; border: 2px solid black; cursor: pointer;
+      width: 24px; height: 24px;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+      background-color: white;
+    }
+
+    .save-btn.saved { background-color: black; }
+
+    .empty-message {
+      text-align: center; margin-top: 50px; color: #777;
+      font-size: 18px;
+    }
+
+    .bottom-popup {
+      position: fixed; left: 0; right: 0; bottom: -100%;
+      background: #eee; border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 20px; transition: bottom 0.3s ease; z-index: 1500;
+    }
+
+    .bottom-popup.show { bottom: 0; }
+
+    .popup-btn {
+      display: flex; align-items: center; background: white; border-radius: 12px; padding: 12px;
+      margin: 10px 0; text-decoration: none; color: black; font-weight: bold;
+    }
+
+    .popup-btn img {
+      width: 32px; height: 32px; border-radius: 50%; margin-right: 12px;
+    }
+
+    .tokopedia-btn {
+      background-color: #40B349; color: white;
+    }
+
+    .shopee-btn {
+      background-color: #FF5722; color: white;
+    }
+
+    .tokopedia-btn:hover, .shopee-btn:hover {
+      opacity: 0.9;
+    }
+     #popupContent {
+  text-align: center;
+  position: relative;
+  padding-top: 50px;
+}
+
+.popup-image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.popup-image img {
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+    <div class="nav-icons">
+      <a href="index.html">🏠</a>
+    </div>
+  </div>
+
+  <div id="bottomPopup" class="bottom-popup">
+    <div id="popupContent"></div>
+    <button onclick="closeBottomPopup()">Tutup</button>
+  </div>
+
+  <div class="product-list" id="savedProductList"></div>
+  <p id="emptyMessage" class="empty-message" style="display: none;">Belum ada produk yang disimpan.</p>
+
+  <script>
+
+
+    const savedList = document.getElementById('savedProductList');
+    const emptyMessage = document.getElementById('emptyMessage');
+    const bottomPopup = document.getElementById('bottomPopup');
+    const popupContent = document.getElementById('popupContent');
+
+    let saved = JSON.parse(localStorage.getItem('saved') || '[]');
+
+    function renderSaved() {
+      savedList.innerHTML = '';
+
+      if (saved.length === 0) {
+        emptyMessage.style.display = 'block';
+        return;
+      } else {
+        emptyMessage.style.display = 'none';
+      }
+
+      saved.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="product-img">
+          <button class="save-btn saved" data-name="${p.name}" data-img="${p.img}"></button>
+          <p>${p.name}</p>
+        `;
+
+        // Tombol simpan
+        const btn = div.querySelector('.save-btn');
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleSave(this);
+        });
+
+        // Gambar diklik => buka popup
+        const img = div.querySelector('.product-img');
+        img.addEventListener('click', () => openBottomPopup(p));
+
+        savedList.appendChild(div);
+      });
+    }
+
+    function toggleSave(btn) {
+      const name = btn.dataset.name;
+      const img = btn.dataset.img;
+
+      let updated = JSON.parse(localStorage.getItem('saved') || '[]');
+      const exists = updated.some(p => p.name === name);
+
+      if (exists) {
+        if (confirm("Yakin ingin menghapus produk ini dari daftar simpan?")) {
+          updated = updated.filter(p => p.name !== name);
+          localStorage.setItem('saved', JSON.stringify(updated));
+          saved = updated;
+          renderSaved();
+        }
+      } 
+        localStorage.setItem('saved', JSON.stringify(updated));
+        saved = updated;
+        renderSaved();
+      
+
+       closeBottomPopup();
+     }
+
+    function openBottomPopup(p) {
+      console.log("Memunculkan popup untuk:", p.name, p.link1, p.link2, p.link3);
+
+      popupContent.innerHTML = `
+        <div class="popup-image">
+      <img src="${p.img}" alt="${p.name}">
+    </div>
+        <p style="margin-top: 60px; font-weight:bold;">${p.name}</p>
+        <a href="${p.link1}" target="_blank" class="popup-btn google-btn"><img src="gambar/google.png" />Lihat di Google</a>
+        <a href="${p.link2}" target="_blank" class="popup-btn tokopedia-btn"><img src="gambar/tokped.png" />Lihat di Tokopedia</a>
+        <a href="${p.link3}" target="_blank" class="popup-btn shopee-btn"><img src="gambar/shopee.jpg" />Lihat di Shopee</a>
+      `;
+      bottomPopup.classList.add('show');
+
+    }
+
+    function closeBottomPopup() {
+      bottomPopup.classList.remove('show');
+    }
+
+    window.onclick = (e) => {
+      if (e.target === bottomPopup) bottomPopup.classList.remove('show');
+    };
+
+    renderSaved();
+
+
+  </script>
+</body>
+</html>

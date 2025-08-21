@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outfit Minimalis - Beranda</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      padding: 20px 0px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .logo {
+      height: 32px;
+      padding-left: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center ;
+      padding: 0 16px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #000;
+      border-bottom: 3px solid #000;
+    }
+
+    .hero {
+      background-image: url('gambar/background.jpeg');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero-text {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 10px;
+      max-width: 600px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      background-color: #111;
+      color: #fff;
+      padding: 12px 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .cta-button:hover {
+      background-color: #333;
+    }
+
+    footer {
+      background-color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #eaeaea;
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-style: italic;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    footer small {
+      color: #aaa;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.6s; }
+    .delay-3 { animation-delay: 0.9s; }
+  </style>
+</head>
+<body>
+  <header class="fade-in delay-1">
+    <nav>
+      <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+      <ul>
+        <li><a href="halaman.html" class="active">Beranda</a></li>
+        <li><a href="index.html">Koleksi</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero fade-in delay-2">
+    <div class="hero-text">
+      <h2>Gaya Simpel, Percaya Diri Maksimal</h2>
+      <p>Temukan outfit minimalis yang cocok untuk keseharianmu. Bersih, elegan, dan tetap stylish.</p>
+      <a href="index.html" class="cta-button">Lihat Koleksi</a>
+    </div>
+  </section>
+
+  <footer class="fade-in delay-3">
+    <p>“Berpakaian bukan soal mahal atau mewah. Ini tentang rasa nyaman, percaya diri, dan jadi versi terbaik dari dirimu.”</p>
+    <small>&copy; 2025 LookLink.</small>
+  </footer>
+</body>
+</html>

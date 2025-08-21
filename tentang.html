@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang - Outfit Minimalis</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      padding: 20px 0px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .logo {
+      height: 32px;
+      padding-left: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #000;
+      border-bottom: 3px solid #000;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 60px auto 40px auto;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .content p {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      font-style: bold;
+      line-height: 1.6;
+    }
+
+    /* Galeri Full Width */
+    .gallery {
+      width: 100%;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 60vh;
+      object-fit: cover;
+      display: block;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .gallery img + img {
+      margin-top: 10px;
+    }
+
+    .gallery img:hover {
+      filter: brightness(0.95);
+      transform: scale(1.01);
+      transition: all 0.3s ease;
+    }
+
+    footer {
+      background-color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #eaeaea;
+    }
+
+    footer small {
+      color: #aaa;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+      <ul>
+        <li><a href="halaman.html">Beranda</a></li>
+        <li><a href="index.html">Koleksi</a></li>
+        <li><a href="tentang.html" class="active">Tentang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Narasi Tentang -->
+ <section class="content">
+    <p>
+Inspirasi outfit sering kali mudah ditemukan, terutama di Pinterest. Namun, banyak orang kesulitan mencari tahu nama produk atau tempat membelinya. Dari situlah LookLink hadir.
+<br>
+<br>
+LookLink bukan toko, melainkan sebuah platform yang membantu Anda menemukan dan menghubungkan outfit dari berbagai brand ke dalam satu tempat. Kami percaya bahwa gaya berpakaian tidak harus rumit—cukup minimalis, clean, dan relevan dengan tren.
+<br>
+<br>
+Melalui LookLink, kami ingin mempermudah siapa pun dalam menemukan style yang sesuai dengan karakter pribadi, tanpa harus bingung mencari ke berbagai sumber.
+<br>
+<br>
+LookLink, tempat di mana inspirasi bertemu dengan kemudahan.
+    </p>
+  </section>
+
+  <!-- Galeri Foto Full -->
+  <section class="gallery">
+    <img src="gambar/background.jpeg" alt="Outfit 1" />
+    <img src="gambar/poto.jpeg" alt="Outfit 2" />
+    <img src="gambar/gambar3.jpeg" alt="Outfit 3" />
+  </section>
+
+  <footer>
+    <small>&copy; 2025 LookLink.</small>
+  </footer>
+</body>
+</html>

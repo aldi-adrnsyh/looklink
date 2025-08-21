@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cewek</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #fff; z-index: 1000;
+    }
+    .logo { height: 32px; }
+    .nav-icons button, .nav-icons a {
+      margin-left: 12px; font-size: 20px; background: none; border: none; cursor: pointer;
+    }
+    .nav-links {
+      display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid #ccc;
+    }
+    .nav-links a {
+      text-decoration: none; color: black; padding: 12px 0;
+    }
+    .popup-menu {
+      display: none; position: fixed; top: 0; right: 0; width: 50%; height: 100%;
+      background: white; box-shadow: -2px 0 8px rgba(0,0,0,0.1); padding: 16px; z-index: 2000;
+    }
+    .popup-menu.show { display: block; }
+    .popup-menu ul { list-style: none; padding: 0; }
+    .popup-menu li { margin-bottom: 12px; }
+
+     .popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.popup-title {
+  font-size: 20px;
+}
+
+.popup-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.popup-list li {
+  margin-bottom: 16px;
+}
+
+.popup-list a {
+  display: block;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.popup-list a:hover {
+  background-color: #ddd;
+}
+    .popup-menu a.active-link,
+    .nav-links a:hover,
+    .nav-links a.active-link {
+    color: #000;
+      border-bottom: 3px solid #000;
+    }
+    .product-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(20vh, 1fr));
+      gap: 16px; padding: 16px 32px;
+    }
+    .product {
+      border: 1px solid #ddd; padding: 8px; background: #fff; position: relative;
+    }
+    .product img {
+      width: 100%; height: auto; display: block; object-fit: contain;
+    }
+    .save-btn {
+      position: absolute; top: 8px; right: 8px; background: none; border: 2px solid black; cursor: pointer; width: 24px; height: 24px;
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+      background-color: white;
+    }
+    .save-btn.saved { background-color: black; }
+    .bottom-popup {
+      position: fixed; left: 0; right: 0; bottom: -100%;
+      background: #eee; border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 20px; transition: bottom 0.3s ease; z-index: 1500;  
+    }
+    .bottom-popup.show { bottom: 0; }
+    .popup-btn {
+      display: flex; align-items: center; background: white; border-radius: 12px; padding: 12px;
+      margin: 10px 0; text-decoration: none; color: black; font-weight: bold;
+    }
+    .popup-btn img {
+      width: 32px; height: 32px; border-radius: 50%; margin-right: 12px;
+       
+    }
+    .tokopedia-btn {
+      background-color: #40B349; color: white;
+    }
+    .shopee-btn {
+      background-color: #FF5722; color: white;
+    }
+    .tokopedia-btn:hover, .shopee-btn:hover {
+      opacity: 0.9;
+    }
+    #popupContent {
+  text-align: center;
+  position: relative;
+  padding-top: 50px;
+}
+
+.popup-image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.popup-image img {
+  width: 120px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <img src="gambar/logoo2.jpeg" alt="Logo" class="logo" />
+    <div class="nav-icons">
+      <a href="save.html">💾</a>
+      <button id="menuBtn">☰</button>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="halaman.html" class="menu-link"> kembali </a>
+    <a href="index.html" class="menu-link">semua</a>
+    <a href="cowok.html" class="menu-link">Cowok</a>
+    <a href="cewek.html" class="menu-link">Cewek</a>
+  </div>
+
+ <div id="popupMenu" class="popup-menu">
+    <div class="popup-header">
+      <span class="popup-title">Menu</span>
+      <button id="closeMenu">✕</button>
+    </div>
+    <ul class="popup-list">
+      <li><a href="cewek.html?kategori=celana" class="menu-link">Celana</a></li>
+      <li><a href="cewek.html?kategori=jaket" class="menu-link">Jaket</a></li>
+      <li><a href="cewek.html?kategori=sepatu" class="menu-link">Sepatu</a></li>
+      <li><a href="cewek.html?kategori=kaos" class="menu-link">Kaos</a></li>
+      <li><a href="cewek.html?kategori=sweater" class="menu-link">Sweater</a></li>
+      <li><a href="cewek.html?kategori=kemeja" class="menu-link">kemeja</a></li>
+    </ul>
+  </div>
+
+  <div class="product-list" id="productList"></div>
+
+  <div id="bottomPopup" class="bottom-popup">
+    <div id="popupContent"></div>
+    <button onclick="closeBottomPopup()">Tutup</button>
+  </div>
+
+  <script>
+    const produkUtama = [
+     {name: "Retro Chuck Hoodie",
+       img: "https://www.converse.id/media/catalog/product/cache/ae7cee22ac1ff58c2794c87414f27b45/0/8/0888-CONLJ205545600L0XL-1.jpg",
+       link1: "https://www.converse.id/retro-chuck-hoodie-women-blueberry-ice.html",
+       link2: "gkada.html",
+       link3: "https://id.shp.ee/dw42xKe"},
+
+      {name: "Retro Chuck Cropped Tee",
+       img: "https://www.converse.id/media/catalog/product/cache/ae7cee22ac1ff58c2794c87414f27b45/0/8/0888-CONLT205500100500L-1.jpg",
+       link1: "https://www.converse.id/conv-retro-chuck-cropped-tee-women-black.html?color=294",
+       link2: "gkada.html",
+       link3: "https://id.shp.ee/CVju51J"},
+
+      {name: "Retro Chuck Fz Graphic Hoodie",
+       img: "https://www.converse.id/media/catalog/product/cache/ae7cee22ac1ff58c2794c87414f27b45/0/8/0888-CONLJ10540010050XL-1.jpg",
+       link1: "https://www.converse.id/retro-chuck-fz-graphic-hoodie-women-black.html",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Round T-Shirt",
+       img: "https://www.benangjarum.com/cdn/shop/files/blackshort.jpg?v=1717304148&width=713",
+       link1: "https://www.benangjarum.com/id/collections/new-arrivals/products/round-t-shirt-jet-black",
+       link2: "gkada.html",
+       link3: "https://shopee.co.id/Benang-Jarum-Round-T-Shirt-Jet-Black-i.323423892.29601150181?sp_atk=312188f3-58f9-45fa-a3ca-4d44baebcfcf&xptdk=312188f3-58f9-45fa-a3ca-4d44baebcfcf"},
+
+      {name: "Heavenly Loose Pants",
+       img: "https://www.benangjarum.com/cdn/shop/files/HeavenlyLoosePants-Ash.jpg?v=1744629077&width=713",
+       link1: "https://www.benangjarum.com/id/collections/new-arrivals/products/heavenly-loose-pants-ash",
+       link2: "https://www.tokopedia.com/benangjarum-2/benang-jarum-heavenly-loose-pants-ash-1731167495617217991?extParam=src%3Dshop%26whid%3D15295530&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://shopee.co.id/Benang-Jarum-Heavenly-Loose-Pants-Ash-i.323423892.29083449384?sp_atk=d2124672-e063-47f1-ab46-6ade3c039a78&xptdk=d2124672-e063-47f1-ab46-6ade3c039a78"},
+
+      {name: "Avery Cullote Pants",
+       img: "https://www.benangjarum.com/cdn/shop/files/AveryCullotePants-White-1.jpg?v=1754961729&width=713",
+       link1: "https://www.benangjarum.com/id/collections/new-arrivals/products/avery-cullote-pants-white",
+       link2: "https://www.tokopedia.com/benangjarum-2/benang-jarum-avery-cullote-pants-white-1732186880202671833?extParam=src%3Dshop%26whid%3D15295530&aff_unique_id=&channel=others&chain_key=",
+       link3: "https://shopee.co.id/Benang-Jarum-Avery-Cullote-Pants-White-i.323423892.41362371867?sp_atk=306daf75-9d89-413a-a91e-1c7a4e875e8f&xptdk=306daf75-9d89-413a-a91e-1c7a4e875e8f"},
+
+      {name: "Lana Texture Pants",
+       img: "https://www.benangjarum.com/cdn/shop/files/LanaTexturePants-LightKhaki.jpg?v=1739239988&width=493",
+       link1: "https://www.benangjarum.com/id/collections/new-arrivals/products/lana-texture-pants-light-khaki",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Eleea Sweater",
+       img: "https://www.benangjarum.com/cdn/shop/files/EleeaSweater-Cream.jpg?v=1739185369&width=493",
+       link1: "https://www.benangjarum.com/id/collections/new-arrivals/products/eleea-sweater-cream",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Chiccomfort Platform Sneakers",
+       img: "https://dynamic.zacdn.com/nCeKZL203IsmeGXa7hz7vqvEvo4=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/aldo-3453-3492284-1.jpg",
+       link1: "https://www.zalora.co.id/p/aldo-chiccomfort-platform-sneakers-white-4822943",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Celine Women Calfskin White Block Sneakers",
+       img: "https://www.tinkerlust.com/_next/image?url=https%3A%2F%2Ftinkerlust.s3.ap-southeast-1.amazonaws.com%2Fproducts%2Fecfd5d59-a86e-4327-a3b9-8fcc90ae06f3%2Foriginal%2F1280x1280%2FIMG-20241024-WA1701-Photoroom_20718-SR-193&w=900&q=100",
+       link1: "https://www.tinkerlust.com/products/celine-women-calfskin-white-block-sneakers-20718-sr-193",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Cardinal Sepatu Sneakers Low Cut Wanita",
+       img: "https://cardinal.co.id/cdn/shop/files/WCNCL01594F.11G-Pink_1_47bd353d-0b71-4c29-a0db-a66d76f6f92c.jpg?v=1754042578",
+       link1: "https://cardinal.co.id/products/cardinal-sepatu-sneakers-low-cut-wanita-w1594f11g?srsltid=AfmBOoogqucVn2ym_UZIq6xats7yzZzhnMuv9lC89IomqePqorgKYqGf",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "New Balance 327 v1 Women's Sneaker Shoes",
+       img: "https://www.newbalance.co.id/media/catalog/product/cache/b444f50a64a092a2138a5e1cbd49879a/0/1/01-NEW-BALANCE-FFSSBNEW0-NEWWS327KA-Beige.jpg",
+       link1: "https://www.newbalance.co.id/new-balance-327-v1-women-s-sneaker-shoes-beige-6.html?color=281",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Recife Logo Chromefree Sneakers",
+       img: "https://dynamic.zacdn.com/3qxt1Sh_uMM5SAsMG1mpKqXsRBA=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/veja-8836-5890164-1.jpg",
+       link1: "https://www.zalora.co.id/p/veja-recife-logo-chromefree-sneakers-pink-white-4610985",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Converse Chuck Taylor 70's",
+       img: "https://dynamic.zacdn.com/FlcyR_4u960RJEEM3kuLiMuyZQs=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/converse-4834-7646792-1.jpg",
+       link1: "https://www.zalora.co.id/p/converse-chuck-taylor-70-s-hi-white-2976467",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Crop top",
+       img: "https://media.karousell.com/media/photos/products/2025/6/23/crop_top_lengan_panjang__cropt_1750672280_465f1a0a_progressive.jpg",
+       link1: "https://id.carousell.com/p/crop-top-lengan-panjang-croptop-hitam-fashion-1376525299/",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+
+      {name: "Skechers Women Sports Jackets",
+       img: "https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/8/0888-SKEGWS25J2LC00L00L-1.jpg",
+       link1: "https://www.skechers.id/all-product/skechers-women-sports-jackets-lilac-4.html?color=7052",
+       link2: "gkada.html",
+       link3: "gkada.html"},
+      
+      {name: "Skechers Sports Jackets Women",
+       img: "https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/8/0888-SKEGWS25J3BL12W00L-1.jpg",
+       link1: "https://www.skechers.id/all-product/skechers-sports-jackets-women-blue-4.html?color=5",
+       link2: "gkada.html",
+       link3: "https://id.shp.ee/FD2qzBA"},
+
+       {name: "Skechers D'Lux Walker Women's Sneaker",
+        img: "https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/4/04-skechers-f34wkskea-ske124569bkw-blackrev05122023_1_11.jpg",
+        link1: "https://www.skechers.id/skechers-d-lux-walker-women-s-sneakers-natural-9.html",
+        link2: "gkada.html",
+        link3: " https://id.shp.ee/wB87MEB"},
+
+      {name: "Uno Women's Sneakers",
+       img: "https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/1/01-SKECHERS-FFSSBSKE0-SKE155196NAT-Neutral.jpg",
+        link1: "https://www.skechers.id/skechers-uno-women-s-sneakers-shoes-natural-5.html",
+        link2: "https://www.tokopedia.com/skechers-official-1/terlaris-100-original-skechers-street-uno-shimmer-away-natural-dan-black-women-s-sneakers-shoes-kode-produk-ske155196blk?extParam=src%3Dshop%26whid%3D17580638&aff_unique_id=&channel=others&chain_key=",
+        link3: " https://id.shp.ee/mXvpiYi"},
+        
+      {name: "Uno Lite Women's Sneakers",
+       img: "https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/1/01-SKECHERS-FFSSBSKEA-SKE177288WHT-White.jpg",
+        link1: "https://www.skechers.id/skechers-uno-lite-women-s-sneakers-white-5.html",
+        link2: "gkada.html",
+        link3: "gkada.html"},
+    ];
+  </script>
+
+<script src="produkcewek.js"></script>
+
+<script>
+   let scrollTimeout;
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    if (bottomPopup.classList.contains("show")) {
+      closeBottomPopup();
+    }
+  }, 100); // ilang setelah 200ms berhenti scroll
+});
+
+     const params = new URLSearchParams(window.location.search);
+  const selectedKategori = params.get('kategori');
+
+  // Produk utama selalu ada
+  let produkGabungan = [...produkUtama];
+
+  // Kalau ada kategori, gabungkan dengan produkTambahan dari produk.js
+  if (selectedKategori && window.produkTambahan3) {
+    produkGabungan = produkGabungan.concat(produkTambahan3);
+  }
+
+  // Filter berdasarkan kategori kalau ada
+  const produkTampil = selectedKategori
+    ? produkGabungan.filter(p => p.kategori === selectedKategori)
+    : produkUtama; // TANPA kategori → hanya tampilkan produkUtama saja
+
+  const list = document.getElementById('productList');
+
+  produkTampil.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'product';
+    div.innerHTML = `
+      <button class="save-btn ${isProductSaved(p.name) ? 'saved' : ''}" title="Simpan Produk"></button>
+      <img src="${p.img}" alt="${p.name}">
+      <p>${p.name}</p>
+    `;
+
+     const saveBtn = div.querySelector('.save-btn');
+   saveBtn.onclick = () => toggleSave(saveBtn, p.name, p.img, p.link1, p.link2, p.link3);
+
+  // Tambahkan event klik pada gambar atau produk untuk buka popup
+  div.onclick = (e) => {
+    if (!e.target.classList.contains('save-btn')) {
+      openBottomPopup(p);
+    }
+  };
+    list.appendChild(div);
+  });
+
+    function isProductSaved(name) {
+      const saved = JSON.parse(localStorage.getItem('saved') || '[]');
+      return saved.some(p => p.name === name);
+    }
+
+    function toggleSave(btn, name, img, link1, link2, link3) {
+  btn.classList.toggle('saved');
+  let saved = JSON.parse(localStorage.getItem('saved') || '[]');
+
+  if (btn.classList.contains('saved')) {
+    saved.push({ name, img, link1, link2, link3 });
+  } else {
+    saved = saved.filter(p => p.name !== name);
+  }
+
+  localStorage.setItem('saved', JSON.stringify(saved));
+}
+
+    const bottomPopup = document.getElementById('bottomPopup');
+    const popupContent = document.getElementById('popupContent');
+function openBottomPopup(p) {
+  popupContent.innerHTML = `
+    <div class="popup-image">
+      <img src="${p.img}" alt="${p.name}">
+    </div>
+    <p style="margin-top: 60px; font-weight:bold;">${p.name}</p>
+    <a href="${p.link1}" target="_blank" class="popup-btn google-btn">
+      <img src="gambar/google.png" />Lihat di Google
+    </a>
+    <a href="${p.link2}" target="_blank" class="popup-btn tokopedia-btn">
+      <img src="gambar/tokped.png" />Lihat di Tokopedia
+    </a>
+    <a href="${p.link3}" target="_blank" class="popup-btn shopee-btn">
+      <img src="gambar/shopee.jpg" />Lihat di Shopee
+    </a>
+  `;
+  bottomPopup.classList.add('show');
+}
+
+    
+    function closeBottomPopup() { bottomPopup.classList.remove('show'); }
+
+    const menuBtn = document.getElementById('menuBtn');
+    const popupMenu = document.getElementById('popupMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    menuBtn.onclick = () => popupMenu.classList.add('show');
+    closeMenu.onclick = () => popupMenu.classList.remove('show');
+    window.onclick = (e) => {
+      if (e.target === popupMenu) popupMenu.classList.remove('show');
+      if (e.target === bottomPopup) bottomPopup.classList.remove('show');
+    };
+
+        // Deteksi halaman saat ini
+let currentPage = window.location.pathname.split('/').pop();
+if (!currentPage) currentPage = 'index.html';
+
+
+// Temukan semua menu link
+document.querySelectorAll('.menu-link').forEach(link => {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active-link');
+  }
+});
+  </script>
+</body>
+</html>
